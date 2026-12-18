@@ -108,7 +108,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .empty{color:var(--muted);padding:24px 0}
 .tpl-body h2{font-size:24px;margin:36px 0 12px;padding-top:8px;border-top:1px solid var(--rule)}
 .tpl-body h2:first-of-type{border-top:0;margin-top:20px}
-.tpl-body>p:first-child{font-size:18px;margin-top:16px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.toc button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;font-size:14.5px}
+.toc button:hover{border-color:var(--board)}
+.tpl-body h2{scroll-margin-top:16px}
+.tpl-body ol{padding-left:1.4em}
+.tpl-body ol li{margin:8px 0}
+.tpl-body li blockquote{margin:8px 0 10px}
 .tpl-body blockquote{margin:8px 0 18px;padding:12px 18px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:0 10px 10px 0}
 .tpl-body blockquote p{margin:6px 0}
 .tpl-body ul{padding-left:1.3em}
@@ -144,21 +150,20 @@ th,td{padding:8px 6px}
 </div>
 <div class="toast" id="toast" role="status"></div>
 
-<template id="tpl-src"><p>一套 10 分钟试讲模板：先背「完整话术」，抽到题后按课型替换精读部分，再用速填表 20 分钟出教案。【】处换成你的课文内容。</p>
-<h2>一、流程总览</h2>
+<template id="tpl-src"><div class="toc"><button type="button" data-go="t-0">通用框架</button><button type="button" data-go="t-1">写景状物散文</button><button type="button" data-go="t-2">写人记事</button><button type="button" data-go="t-3">小说</button><button type="button" data-go="t-4">说明文</button><button type="button" data-go="t-5">议论说理</button><button type="button" data-go="t-6">古诗</button><button type="button" data-go="t-7">文言文</button><button type="button" data-go="t-8">略读课文</button><button type="button" data-go="t-9">三年级 · 任务情境</button><button type="button" data-go="t-10">课堂用语</button><button type="button" data-go="t-11">备课速填表</button></div><h2 id="t-0">通用框架</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>环节</th>
 <th>时长</th>
-<th>要做到</th>
+<th>动作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>开场 + 导入</td>
 <td>1 分钟</td>
-<td>报考号题目；一个和课文直接相关的钩子；板书、齐读课题</td>
+<td>报考号课题；导入；板书、齐读课题</td>
 </tr>
 <tr>
 <td>初读识字</td>
@@ -168,186 +173,336 @@ th,td{padding:8px 6px}
 <tr>
 <td>整体感知</td>
 <td>1 分钟</td>
-<td>课文写了什么、按什么顺序</td>
+<td>写了什么 / 从哪几个方面写 / 按什么顺序写</td>
 </tr>
 <tr>
 <td>精读</td>
 <td>4 分钟</td>
-<td>1 个主问题 → 圈画批注 → 小组讨论 → 2 轮汇报 → 有感情朗读</td>
+<td>主问题 → 圈画批注 → 小组讨论 → 两轮汇报 → 朗读</td>
 </tr>
 <tr>
 <td>拓展</td>
 <td>1 分钟</td>
-<td>仿写、换词比较、背景资料，三选一</td>
+<td>仿写 / 换词比较 / 背景资料，三选一</td>
 </tr>
 <tr>
 <td>总结 + 作业</td>
 <td>1 分钟</td>
-<td>内容 + 方法 + 情感三句；作业一项巩固一项实践</td>
+<td>内容 + 方法 + 情感；一项巩固一项实践</td>
 </tr>
 </tbody>
 </table></div>
-<h2>二、完整话术</h2>
 <p><strong>开场</strong></p>
 <blockquote>
-<p>尊敬的各位考官好，我是小学语文【X】号考生，今天试讲的题目是《【课题】》，现在开始我的试讲。</p>
-<p>上课！同学们好，请坐。</p>
+<p>尊敬的各位评委老师好，我是小学语文【X】号考生，今天试讲的题目是《【课题】》，现在开始我的试讲。上课！同学们好，请坐。</p>
 </blockquote>
-<p><strong>导入（≤1 分钟）</strong>，素材五选一：俗语儿歌、名言接龙、作者生平、实物图片、文学常识。</p>
+<p><strong>导入</strong>（选一）</p>
 <blockquote>
-<p>同学们，【导入素材 + 一个问题】？……对啦，【引向课题】。今天就让我们走进【作者】的《【课题】》，伸出手和老师一起书写课题。齐读课题。</p>
+<p>儿歌俗语：小孩小孩你别馋，过了腊八就是年。这说的是哪个节日？</p>
+<p>视频图片：先来看一段视频，看完说说你的感受。</p>
+<p>谜语：一个圆球真奇妙，不用发动自己转……猜到了吗？</p>
+<p>作者 / 背景：七十多年前，有这样一群人……</p>
+<p>收：今天就让我们走进【作者】的《【课题】》，伸出手和老师一起书写课题。齐读课题。</p>
 </blockquote>
-<p><strong>初读识字（约 2 分钟）</strong></p>
+<p><strong>初读识字</strong></p>
 <blockquote>
-<p>读书学文，读字当先。请同学们自由大声地朗读课文，读准字音，读通句子，不懂的地方做上标记，开始吧。</p>
-<p>同学们的读书声渐渐小了。请看大屏幕，自由读一读生字词。……你来读。读得真准，尤其是「【字】」，这是【翘舌音 / 后鼻音 / 多音字】，跟老师读一遍。请你当小老师，带全班读一读。</p>
-<p>细心的同学发现了，大屏幕上有些字变红了，这是本课要会写的字。哪个字容易写错？……你发现它【左窄右宽】，你注意到了【关键笔画】。请看老师范写。眼过千遍，不如手过一遍，请描一个写两个，注意头正、身直、足安。</p>
+<p>读书学文，读字当先。请自由大声朗读课文，读准字音，读通句子，难读的地方多读几遍，边读边想：【整体感知问题】。开始吧。</p>
+<p>读书声渐渐小了。谁来闯字词关？……你把「【字】」读得特别准，这是【翘舌音 / 后鼻音 / 轻声】。请你当小老师，带大家读一读。</p>
+<p>这个字悄悄变红了，你怎么记住它？……加一加 / 形声字。写的时候注意【左窄右宽 / 关键笔画】，看老师范写。描一个写两个，头正、身直、足安。写完同桌互评，写得好画一颗星。</p>
 </blockquote>
-<p><strong>整体感知（约 1 分钟）</strong></p>
+<p><strong>整体感知</strong></p>
 <blockquote>
-<p>扫清了字词障碍，学课文就轻松多了。请默读课文，想一想：课文主要写了什么？是按什么顺序写的？……你按【时间顺序】概括，又准确又简洁。</p>
+<p>课文主要写了什么？……你按【时间顺序】概括，又准确又简洁。长长的课文被你读短了。</p>
 </blockquote>
-<p><strong>精读（约 4 分钟）</strong></p>
+<p><strong>精读</strong></p>
 <blockquote>
-<p>【主问题】？请再次默读课文，圈点勾画让你印象深刻的句子，在旁边写写体会。先独立思考，再四人小组交流，限时 3 分钟，开始。</p>
-<p>有交流就有碰撞的火花。这一组讨论得最热烈，请你们的代表来说。哦，你们找到的是【句子】，请读一读。你从「【关键词】」体会到了【人物品质 / 情感】。作者为什么这样写？……你抓住了【语言 / 动作 / 心理描写，或某种修辞】来体会，这是很好的读书方法。</p>
-<p>让我们带着这种【情感】读一读。你来读。同学们觉得怎么样？……有点【平 / 沉重】，听老师读一读。……再请你读，进步真大！全班一起读。</p>
-<p>还有哪一组找到了不同的句子？（第二轮，同样流程）</p>
+<p>【主问题】？默读课文，圈点勾画打动你的句子，在旁边写写体会。不动笔墨不读书。先独立思考，再四人小组交流，限时 3 分钟。</p>
+<p>有交流就有碰撞的火花。这一组讨论得最热烈，请你们的代表。哦，你们找到的是【句子】。你从「【词】」读出了【情感 / 品质】。作者为什么这样写？……你抓住了【描写方法】，这是很好的读书方法。</p>
+<p>带着这种感受读一读。……有点平，听老师读。……再请你读，进步真大！全班一起读。</p>
+<p>还有哪一组找到了不同的句子？</p>
 </blockquote>
-<p><strong>拓展（约 1 分钟，三选一）</strong></p>
+<p><strong>总结作业</strong></p>
 <blockquote>
-<p>仿写：仿照作者的写法，写一写【……】。</p>
-<p>换词：把「【原词】」换成「【近义词】」，好不好？为什么？</p>
-<p>背景：一起看看【作者】的资料卡片，你又读出了什么？</p>
+<p>这节课我们知道了【内容】，学会了【方法】，感受到了【情感】。课后：一，【背诵 / 有感情朗读】；二，【小练笔 / 搜集资料 / 讲给家人听】。下课，同学们再见。</p>
+<p>我的试讲到此结束，谢谢各位评委老师。请问可以擦掉板书了吗？</p>
 </blockquote>
-<p><strong>总结与作业（约 1 分钟）</strong></p>
+<h2 id="t-1">写景状物散文</h2>
+<p>草原 · 丁香结 · 匆匆 · 秋天的雨 · 海滨小城 · 美丽的小兴安岭</p>
+<ol>
+<li>导入：读一首小诗或看一段风景视频。「通过读诗歌，你有什么感受？」</li>
+<li>感知：「课文从哪几个方面写了【景物】？」板书方面词：颜色、气味、声音 / 春夏秋冬。</li>
+<li>找中心句：「课文是围绕哪一句话来写的？」……「这就是中心句，一起读好它。」</li>
+<li>
+<p>精读一个方面：「三份礼物里，哪一份最吸引你？」圈出颜色词、动词、修辞。</p>
 <blockquote>
-<p>这节课我们梳理了【内容】，学习了【方法】，感受到了【情感】。课后请同学们：一，【背诵 / 有感情朗读】；二，【小练笔 / 搜集资料 / 诗配画】，下节课我们一起分享。下课，同学们再见。</p>
-<p>我的试讲到此结束，谢谢各位考官。请问我可以擦掉板书了吗？</p>
+<p>「五彩缤纷的颜料」，你看到了哪些颜色？把它们画在脑海里，美美地读出来。</p>
+<p>作者把【景物】比作【事物】，这是比喻。读的时候，你仿佛看到了什么？</p>
 </blockquote>
-<p><strong>板书</strong>：课题 + 3–4 个关键词 + 一条线索或一个方法，边讲边写，最后连成一张结构图。</p>
-<h2>三、按课型替换</h2>
+</li>
+<li>
+<p>读：想象画面读 → 配乐读 → 背一背最喜欢的句子。</p>
+</li>
+<li>拓展：「仿照这一段，写一写你家乡的【季节 / 景物】。」</li>
+<li>方法收束：抓住【中心句 / 景物特点】，展开想象。</li>
+</ol>
+<h2 id="t-2">写人记事</h2>
+<p>狼牙山五壮士 · 开国大典 · 十六年前的回忆 · 那个星期天 · 盼 · 我的伯父鲁迅先生 · 腊八粥 · 北京的春节</p>
+<ol>
+<li>感知：「课文讲了一件什么事？」用「谁 + 做了什么 + 结果」概括。</li>
+<li>主问题（选一）：<ul>
+<li>「【人物】给你留下了怎样的印象？从哪些句子看出来？」</li>
+<li>「『我』的心情经历了哪几次变化？」画心情曲线。</li>
+<li>「哪部分写得详细，哪部分写得简略？为什么？」</li>
+</ul>
+</li>
+<li>
+<p>精读：</p>
+<blockquote>
+<p>你找到了【动作 / 语言 / 神态 / 心理】描写。把「【动词】」圈出来，换成「【近义词】」行不行？</p>
+<p>「【语言】」，这句话该怎么读？……读出【坚定 / 着急】的语气。分角色读一读。</p>
+</blockquote>
+</li>
+<li>
+<p>背景：出示人物资料卡，「再读这句话，你又读出了什么？」</p>
+</li>
+<li>方法收束：通过【描写方法】感受人物品质 / 详略得当。</li>
+<li>第二课时开头：「上节课我们扫清了字词障碍，梳理了课文脉络，这节课继续走进【人物】。」</li>
+</ol>
+<h2 id="t-3">小说</h2>
+<p>桥 · 穷人 · 少年闰土</p>
+<ol>
+<li>导入：视频或回顾上节，「上节课我们通过环境描写，知道了……」</li>
+<li>感知三要素：「故事发生在什么环境？主要人物是谁？讲了一件什么事？」</li>
+<li>
+<p>环境描写：</p>
+<blockquote>
+<p>「【环境句】」，读出了什么样的环境？……左边是屋外，右边是屋里，你发现了什么？对，鲜明的对比。</p>
+</blockquote>
+</li>
+<li>
+<p>人物形象：画出语言、动作、心理描写，小组讨论「【人物】是个怎样的人」。</p>
+<blockquote>
+<p>他「像一座山」。你印象中的山是什么样子？这个比喻写出了他的【镇定 / 威望】。</p>
+</blockquote>
+</li>
+<li>
+<p>结尾：「结尾出人意料，又在情理之中。读到这里，你有什么感受？」</p>
+</li>
+<li>拓展：续写，或「如果你是【人物】，你会怎么做？」</li>
+<li>方法收束：从环境、情节、人物三方面读小说。</li>
+</ol>
+<h2 id="t-4">说明文</h2>
+<p>宇宙生命之谜 · 只有一个地球</p>
+<ol>
+<li>导入：谜语、提问。「外太空究竟有没有生命？」</li>
+<li>感知：「课文从哪几个方面介绍了【对象】？」</li>
+<li>
+<p>提取关键信息：</p>
+<blockquote>
+<p>你的观点是什么？依据呢？……你提取了关键信息：【条件一、二、三】。用的是浏览 + 提取关键信息的方法。</p>
+</blockquote>
+</li>
+<li>
+<p>说明方法：「『【句子】』用了什么说明方法？去掉这些数字，行不行？」列数字、作比较、举例子。</p>
+</li>
+<li>用词准确：「『大约』『可能』能删掉吗？」</li>
+<li>拓展：做一张宣传卡 / 写一条倡议。</li>
+<li>方法收束：带着问题读，提取关键信息，体会说明方法。</li>
+</ol>
+<h2 id="t-5">议论说理</h2>
+<p>为人民服务 · 真理诞生于一百个问号之后 · 夏天里的成长</p>
+<ol>
+<li>导入：图片、视频或问题。「看完视频，你感受到了什么？」</li>
+<li>找观点：「课文的中心句 / 观点是哪一句？」……「一起把它读好。」</li>
+<li>理论据：「作者用了几个事例来证明？」填表：事例 / 发现问题 / 结果。</li>
+<li>
+<p>精读一个事例：</p>
+<blockquote>
+<p>洗澡水的漩涡，别人没在意，他却问了一个「为什么」。抓住「【关键词】」，读出他的锲而不舍。</p>
+</blockquote>
+<p>其余事例：「另外两个事例，下节课我们再学。」</p>
+</li>
+<li>
+<p>拓展：「你身边有没有类似的例子？」或仿写一个事例。</p>
+</li>
+<li>方法收束：观点 + 事例，用具体事例说明观点。</li>
+</ol>
+<h2 id="t-6">古诗</h2>
+<p>七律·长征 · 石灰吟 · 泊船瓜洲 · 送元二使安西</p>
+<ol>
+<li>导入：作者 / 背景 / 文学常识，「诗仙、诗圣、诗佛分别是谁？」</li>
+<li>解诗题：「『【诗题】』是什么意思？」</li>
+<li>读出节奏：自由读 → 名家范读，「听出了什么？」→ 用斜线画停顿 → 同桌练读。</li>
+<li>一句概括：「哪一句诗概括了全诗？」（红军不怕远征难）</li>
+<li>
+<p>抓诗眼或画面：</p>
+<blockquote>
+<p>「绿」字换成「到」「过」「入」，好不好？……「绿」写出了颜色，写出了春天的动态。</p>
+<p>读这句诗，你眼前出现了怎样的画面？</p>
+</blockquote>
+</li>
+<li>
+<p>知人论世：出示诗人资料卡，「读了资料，再读这句诗，你又读出了什么？」读三遍，一遍比一遍深。</p>
+</li>
+<li>朗读背诵：配乐读 → 男女生对读 → 试着背。</li>
+<li>方法收束：托物言志 / 借景抒情；作业诗配画。</li>
+</ol>
+<h2 id="t-7">文言文</h2>
+<p>学弈 · 伯牙鼓琴</p>
+<ol>
+<li>导入：名言接龙出自《孟子》 / 一段《高山流水》。</li>
+<li>
+<p>读出停顿：老师范读，学生画斜线 → 指名读 → 齐读。</p>
+<blockquote>
+<p>你不仅读准了字音，停顿也读准了。读准停顿，就能读懂意思。</p>
+</blockquote>
+</li>
+<li>
+<p>字词：语气词「哉」「也」「矣」，「有时表示感叹，有时表示反问。」</p>
+</li>
+<li>
+<p>借注释翻译：小组合作，字 → 句 → 篇。</p>
+<blockquote>
+<p>「方鼓琴」前面省略了谁？对，省略了伯牙，翻译时补充完整。</p>
+</blockquote>
+</li>
+<li>
+<p>文白对读：同桌一人读原文，一人说意思。</p>
+</li>
+<li>明道理 / 仿说：「伯牙鼓琴志在【明月】，钟子期会怎么说？」</li>
+<li>方法收束：借助注释、补充省略、联系上下文；配乐背诵。</li>
+</ol>
+<h2 id="t-8">略读课文</h2>
+<p>花之歌 · 灯光 · 金色的鱼钩 · 表里的生物</p>
+<ol>
+<li>读阅读提示：「先读阅读提示，它告诉我们这节课要做什么。」</li>
+<li>字词：只处理 1–2 个难词，可用同偏旁归类（婆娑 / 婀娜，都是女字底）。</li>
+<li>主问题直接用阅读提示里的问题，学生自学：浏览、圈画、批注。</li>
+<li>
+<p>交流：</p>
+<blockquote>
+<p>你揣测到了人物此时的心理活动，真会学习。</p>
+<p>这个词，我要收藏起来。</p>
+</blockquote>
+</li>
+<li>
+<p>迁移：用精读课学过的方法自己读。拓展到写作或生活。</p>
+</li>
+<li>方法收束：运用【方法】自主阅读。</li>
+</ol>
+<h2 id="t-9">三年级 · 任务情境</h2>
+<p>秋天的雨 · 搭船的鸟 · 大青树下的小学 · 金色的草地 · 海滨小城 · 美丽的小兴安岭</p>
+<ol>
+<li>
+<p>情境导入，全课贯穿一个身份：</p>
+<blockquote>
+<p>本学期我们进行了「小小观察员」的评选，恭喜大家晋级到第二关：植物观察站。</p>
+<p>小兴安岭正在招募最佳宣讲员，完成任务才能当选。</p>
+</blockquote>
+</li>
+<li>
+<p>篇章页：「左上角是人文主题，右下角是语文要素：【读一读语文要素】。带着目标走进课文。」</p>
+</li>
+<li>任务一 · 初读：自由读，「围绕【题目】写了哪些事？把学习单上的思维导图补充完整。」</li>
+<li>字词：开火车读词语 →「谁来评价？」→ 纠一个音（轻声 / 后鼻音）→ 同桌一人读一段，互相纠音。</li>
+<li>任务二 · 精读：找中心句 / 新鲜感的词句 / 观察顺序，边读边想象画面。</li>
+<li>任务三 · 表达：当一回宣讲员 / 观察员，用课文的句子介绍。</li>
+<li>收束：回到情境，「恭喜大家通关！」</li>
+</ol>
+<h2 id="t-10">课堂用语</h2>
+<p><strong>点名</strong>：左边靠窗的女生 · 后排戴眼镜的男生 · 第三位男生 · 你的小手举得最高 · 你眼神里充满自信</p>
+<p><strong>复述追问</strong>：哦，你说…… · 这位同学告诉我们…… · 那为什么……？ · 谁有补充？ · 有不同意见吗？</p>
+<p><strong>评价</strong></p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>课型</th>
-<th>初读识字</th>
-<th>精读主线</th>
-<th>收在哪个方法</th>
+<th>场景</th>
+<th>说法</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>现代文（写人记事）</td>
-<td>完整走一遍</td>
-<td>主问题 → 抓描写 → 分角色读</td>
-<td>语言 / 动作 / 心理描写、详略得当</td>
+<td>读字词</td>
+<td>你把「【字】」读准了，后鼻音发得很到位</td>
 </tr>
 <tr>
-<td>散文</td>
-<td>压缩</td>
-<td>找打动人的句子 → 修辞 → 仿写</td>
-<td>修辞与情感</td>
+<td>概括</td>
+<td>长长的课文被你读短了 / 按时间顺序，准确又简洁</td>
 </tr>
 <tr>
-<td>议论文、说理文</td>
-<td>压缩</td>
-<td>找论点 → 理论据 → 只精讲一个论据</td>
-<td>观点 + 事例</td>
+<td>品词句</td>
+<td>你抓住了「【词】」，读出了【人物】的【品质】</td>
 </tr>
 <tr>
-<td>略读课文</td>
-<td>跳过，读「阅读提示」</td>
-<td>用阅读提示里的问题做主问题，学生自学交流</td>
-<td>迁移已学方法</td>
+<td>朗读</td>
+<td>我仿佛已经看到了……/ 你把问句的语调读上扬了</td>
 </tr>
 <tr>
-<td>文言文</td>
-<td>重点读出节奏</td>
-<td>借注释小组翻译 → 同桌文白对读 → 提炼道理</td>
-<td>学文言文的方法</td>
+<td>方法</td>
+<td>你提取了关键信息 / 你揣测到了人物的心理 / 这是做批注的方法</td>
 </tr>
 <tr>
-<td>古诗</td>
-<td>解诗题，范读划节奏</td>
-<td>抓画面或诗眼 → 作者背景 → 配乐朗读、背诵</td>
-<td>托物言志、借景抒情</td>
+<td>不完美</td>
+<td>还有进步的空间，谁来帮帮他？</td>
 </tr>
 </tbody>
 </table></div>
-<p>讲第二课时就开头说「上节课我们已经扫清了字词障碍」，直接进精读。</p>
-<h2>四、无生互动要点</h2>
-<ul>
-<li>点名有画面：「左边靠窗的女生」「后排戴眼镜的男生」「红星组的代表」。</li>
-<li>复述再追问：「哦，你说……那为什么……？」学生的话只能由你说出来。</li>
-<li>评价说出好在哪：不说「字正腔圆」，说「你把『锲』读准了，没有读成『契』」。</li>
-<li>安排一次「不完美」：读得不够好 → 同学评 → 老师范读 → 再读进步，比人人一次答对更像真课堂。</li>
-</ul>
-<h2>五、避坑</h2>
-<ul>
-<li>不超时：精读只留两轮汇报，拓展只选一个。</li>
-<li>字词环节别背通用套话，用这篇课文自己的字。</li>
-<li>拓展回到语言文字，时政、情感升华 1–2 句就够。</li>
-<li>讨论说「限时 3 分钟」，不说 5 分钟、10 分钟。</li>
-</ul>
-<h2>六、备课速填表</h2>
+<p><strong>过渡</strong>：扫清了字词障碍，学课文就轻松多了 · 让我们再次走进课文 · 还有哪一组找到了不同的句子？ · 学古诗不光看表面，还要了解诗人 · 本节课在同学们的朗读声中走到了尾声</p>
+<h2 id="t-11">备课速填表</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>项目</th>
-<th>填什么</th>
-<th>我的设计</th>
+<th>内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>课型 / 课时</td>
-<td>对照第三节；第一还是第二课时</td>
+<td>课型</td>
+<td>写景 / 写人记事 / 小说 / 说明文 / 议论说理 / 古诗 / 文言文 / 略读 / 三年级情境</td>
+</tr>
+<tr>
+<td>课时</td>
+<td>第一课时 / 第二课时</td>
+</tr>
+<tr>
+<td>导入</td>
+<td></td>
+</tr>
+<tr>
+<td>字音 · 字形</td>
+<td></td>
+</tr>
+<tr>
+<td>整体感知问题</td>
 <td></td>
 </tr>
 <tr>
 <td>主问题</td>
-<td>一个能统领全文的问题</td>
+<td></td>
+</tr>
+<tr>
+<td>汇报 1：句子 · 关键词 · 体会 · 读法</td>
+<td></td>
+</tr>
+<tr>
+<td>汇报 2：句子 · 关键词 · 体会 · 读法</td>
 <td></td>
 </tr>
 <tr>
 <td>方法点</td>
-<td>这节课教的一个语文方法</td>
-<td></td>
-</tr>
-<tr>
-<td>导入</td>
-<td>素材 + 引出课题的一句话</td>
-<td></td>
-</tr>
-<tr>
-<td>字音 / 字形</td>
-<td>纠哪个音；范写哪个字，结构和关键笔画</td>
-<td></td>
-</tr>
-<tr>
-<td>汇报 1</td>
-<td>哪句话、抓哪个词、体会到什么、怎么读</td>
-<td></td>
-</tr>
-<tr>
-<td>汇报 2</td>
-<td>同上，设计一次「读不好 → 引导 → 读好」</td>
 <td></td>
 </tr>
 <tr>
 <td>拓展</td>
-<td>仿写 / 换词 / 背景 三选一</td>
 <td></td>
 </tr>
 <tr>
-<td>板书</td>
-<td>课题 + 关键词 + 线索</td>
+<td>板书：课题 + 关键词 + 线索</td>
 <td></td>
 </tr>
 <tr>
-<td>总结 / 作业</td>
-<td>内容 + 方法 + 情感；一项巩固一项实践</td>
+<td>作业</td>
 <td></td>
 </tr>
 </tbody>
@@ -388,7 +543,7 @@ function renderNav() {
   const cur = current();
   const cl = L.find(x => x.id === cur);
   if (cl) vol = cl.vol;
-  const tplA = `<a href="#template" class="tpl" ${cur==='template'?'aria-current="page"':''}><span class="n">模板</span><span class="t">10 分钟试讲模板</span><span class="m">完整话术与速填表</span></a>`;
+  const tplA = `<a href="#template" class="tpl" ${cur==='template'?'aria-current="page"':''}><span class="n">模板</span><span class="t">试讲模板</span><span class="m">9 类课型 · 课堂用语 · 速填表</span></a>`;
   const vc = v => L.filter(l => l.vol === v).reduce((s, l) => s + count(l), 0);
   const tabs = `<div class="vols" role="group" aria-label="册">${['上','下','其他'].map(v => `<button type="button" data-vol="${v}" aria-pressed="${vol===v}">${VN[v]}${term && vc(v) ? `<b>${vc(v)}</b>` : ''}</button>`).join('')}</div>`;
   nav.innerHTML = tplA + tabs + L.filter(l => l.vol === vol).map(l => {
@@ -404,7 +559,7 @@ function renderNav() {
 function renderMain() {
   const cur = current();
   if (cur === 'template') {
-    main.innerHTML = `<article class="page"><div class="head"><div><h2>小学语文无生试讲模板</h2><div class="meta"><span class="chip">由六下 13 节逐字稿归纳</span><span>10 分钟</span></div></div><div class="btns"><button class="btn" id="copy">复制模板</button></div></div><div class="tpl-body">${TPL}</div></article>
+    main.innerHTML = `<article class="page"><div class="head"><div><h2>试讲模板</h2><div class="meta"><span class="chip">37 节逐字稿</span><span>10 分钟</span></div></div><div class="btns"><button class="btn" id="copy">复制模板</button></div></div><div class="tpl-body">${TPL}</div></article>
     <div class="pager"><span></span><a class="next" href="#l-${L[0].id}"><small>下一篇</small>${esc(L[0].name)}</a></div>`;
   } else {
     const i = L.findIndex(x => x.id === cur), l = L[i];
@@ -412,11 +567,12 @@ function renderMain() {
     const body = l.paras.map(([ts, t]) => `<div class="p">${l.bv ? `<a class="ts" href="${esc(vurl(l, ts))}" target="_blank" rel="noopener" title="在 B 站从 ${esc(ts)} 开始播放">${esc(ts)}</a>` : `<span class="ts">${esc(ts)}</span>`}<p>${hl(t)}</p></div>`).join('');
     const c = count(l);
     main.innerHTML = `<article class="page"><div class="head"><div><h2>${esc(l.name)}</h2><div class="meta"><span class="chip">${l.bv ? '六' + esc(l.vol) + ' · ' + (l.num === '诵读' ? '古诗诵读' : '第 ' + esc(l.num) + ' 课') : '其他 · 三年级上册'}</span><span class="chip">${esc(l.type)}</span><span>时长 ${esc(l.dur)}</span><span>${l.paras.reduce((s,p)=>s+p[1].length,0)} 字</span>${c?`<span>命中「${esc(term)}」${c} 处</span>`:''}</div></div><div class="btns">${l.bv ? `<a class="btn bili" href="${esc(vurl(l))}" target="_blank" rel="noopener">在 B 站打开 ↗</a>` : ''}<button class="btn" id="copy">复制全文</button></div></div>${body || '<p class="empty">没有内容</p>'}</article>
-    <div class="pager">${prev?`<a href="#l-${prev.id}"><small>上一篇</small>${esc(prev.name)}</a>`:`<a href="#template"><small>上一篇</small>10 分钟试讲模板</a>`}${next?`<a class="next" href="#l-${next.id}"><small>下一篇</small>${esc(next.name)}</a>`:'<span></span>'}</div>`;
+    <div class="pager">${prev?`<a href="#l-${prev.id}"><small>上一篇</small>${esc(prev.name)}</a>`:`<a href="#template"><small>上一篇</small>试讲模板</a>`}${next?`<a class="next" href="#l-${next.id}"><small>下一篇</small>${esc(next.name)}</a>`:'<span></span>'}</div>`;
     const m = main.querySelector('mark');
     if (m) m.scrollIntoView({block:'center'});
   }
   document.getElementById('copy').addEventListener('click', copyCur);
+  for (const b of main.querySelectorAll('.toc button')) b.addEventListener('click', () => document.getElementById(b.dataset.go)?.scrollIntoView({behavior: 'smooth', block: 'start'}));
 }
 
 function copyCur() {
